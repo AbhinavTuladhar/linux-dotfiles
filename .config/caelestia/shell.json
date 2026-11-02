@@ -122,13 +122,14 @@
         ],
         "brightnessIncrement": 0.02,
         "defaultPlayer": "Strawberry",
+        "pipPaused": false,
         "smartScheme": false,
         "useFahrenheit": false,
         "useTwelveHourClock": true,
         "visualiserBars": 30
     },
     "shimeji": {
-        "autoHide": false,
+        "autoHide": true,
         "count": 6
     },
     "sidebar": {

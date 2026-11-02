@@ -141,3 +141,7 @@ hl.bind(mainMod .. " + D", hl.dsp.global('caelestia:dashboard'))
 hl.bind(mainMod .. " + M", hl.dsp.global('caelestia:sidebar'))
 hl.bind(mainMod .. " + W", hl.dsp.global('caelestia:wallpaper'))
 hl.bind(mainMod .. " + C", hl.dsp.global("caelestia:clipboard"))
+
+
+hl.bind(mainMod .. " + K", hl.dsp.exec_cmd('wl-kbptr -o modes=floating,click -o mode_floating.source=detect'));
+hl.bind(mainMod .. " + ALT + K", hl.dsp.exec_cmd('wl-kbptr'));
