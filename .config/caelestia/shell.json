@@ -22,7 +22,8 @@
         "visualiser": {
             "autoHide": false,
             "blur": true,
-            "enabled": true
+            "enabled": false,
+            "renderer": "cpu"
         },
         "wallpaperEnabled": true,
         "wallpaperRecolor": false
@@ -130,7 +131,8 @@
     },
     "shimeji": {
         "autoHide": true,
-        "count": 6
+        "count": 6,
+        "enabled": false
     },
     "sidebar": {
         "dragThreshold": 50
