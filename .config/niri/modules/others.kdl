@@ -9,3 +9,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 environment {
     XDG_CURRENT_DESKTOP "niri"
 }
+
+/-debug {
+    render-drm-device "/dev/dri/renderD128"   
+}
