@@ -199,3 +199,7 @@ alias rm='rm -iv'
 alias cat='bat'
 alias inv='nvim $(fzf --preview="bat --color=always {}")'
 alias update='sudo pacman -Syu'
+
+# Added by Antigravity CLI installer
+export PATH="/home/abhinavtuladhar/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"

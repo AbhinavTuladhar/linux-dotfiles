@@ -1,14 +1,14 @@
 
-// blur {
-//     passes 2
-//     offset 2
-//     noise 0.1
-//     saturation 1.5
-// }
-
 blur {
-    passes 1
-    offset 8
-    noise 0.01
-    saturation 1.0
+     passes 2
+     offset 2
+     noise 0.01
+     saturation 1.0
 }
+
+// blur {
+//    passes 1
+//    offset 7
+//    noise 0.20
+//    saturation 1.0
+//}

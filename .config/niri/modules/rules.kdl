@@ -38,7 +38,7 @@ window-rule {
 
 window-rule {
     draw-border-with-background false
-    opacity 0.9
+    opacity 0.925
     background-effect {
         xray true 
         blur true
@@ -56,7 +56,7 @@ window-rule {
 // Increase opacity of slack and code editors
 window-rule {
     match app-id="^(slack.*)|(dev.zed.Zed)|(com.microsoft.VSCode)$"
-    opacity 0.95
+    opacity 0.96
     background-effect {
         blur true
         xray true 
