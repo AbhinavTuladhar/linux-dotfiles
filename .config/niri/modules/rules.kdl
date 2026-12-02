@@ -91,6 +91,19 @@ window-rule {
     }
 }
 
+window-rule {
+    match app-id="dev.noctalia.luciole"
+    opacity 0.98
+
+    popups {
+        opacity 1.0
+        background-effect {
+            blur true
+            xray false
+        }
+    }
+}
+
 /*
   Noctalia
 */

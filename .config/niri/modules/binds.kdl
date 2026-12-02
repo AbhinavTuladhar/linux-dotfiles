@@ -20,7 +20,7 @@ binds {
     Alt+tab { spawn-sh "noctalia msg window-switcher"; }
 
     Mod+B { spawn-sh "brave";  }
-    Mod+E { spawn-sh "thunar";  }
+    Mod+E { spawn-sh "luciole";  }
     Mod+T { spawn "kitty"; }
     // Mod-Shift-/, which is usually the same as Mod-?,
     // shows a list of important hotkeys.

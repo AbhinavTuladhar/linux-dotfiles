@@ -43,7 +43,7 @@ animations {
     }
 
     window-open {
-		duration-ms 500
+		duration-ms 1000
 		curve "ease-out-cubic"
         custom-shader r"
 
