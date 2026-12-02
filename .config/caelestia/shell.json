@@ -10,7 +10,7 @@
         "pitchBlack": false,
         "transparency": {
             "base": 0.8,
-            "enabled": true,
+            "enabled": false,
             "layers": 1
         }
     },
@@ -29,6 +29,11 @@
         "wallpaperRecolor": false
     },
     "bar": {
+        "activeWindow": {
+            "compact": true,
+            "inverted": true,
+            "showOnHover": true
+        },
         "clock": {
             "background": true,
             "showDate": true,
@@ -77,6 +82,7 @@
         },
         "persistent": true,
         "popouts": {
+            "activeWindow": true,
             "tray": true
         },
         "position": "top",
@@ -105,6 +111,9 @@
     },
     "general": {
         "apps": {
+            "explorer": [
+                "luciole"
+            ],
             "terminal": [
                 "kitty"
             ]
