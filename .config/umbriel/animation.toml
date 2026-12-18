@@ -1,50 +1,48 @@
-
 # Optional live workspace reveal (see docs/user/animation.md).
 # Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
 # [animation.workspaces]
-# style = "reveal"          # Default: "slide"
+# style = "reveal"
 # effect = "workspace_wipe"
 # duration_ms = 300
 # curve = "easeout"
 
 [animation]
 enabled = true
-duration_ms = 250
-curve = "easeout"
+curve = "spring:1,90"
 
 [animation.windows_in]
 enabled = true
-curve = "spring:1,150"
+curve = "spring:1,90"
 style = "zoom"
 scale = 0.5
 
 [animation.windows_out]
 enabled = true
-curve = "spring:1,150"
+curve = "spring:1,90"
 style = "zoom"
 scale = 0.8
 
 [animation.windows_move]
 enabled = true
-curve = "spring:1,150"
+curve = "spring:1,90"
 
 [animation.windows_resize]
 enabled = true
-curve = "spring:1,150"
+curve = "spring:1,90"
 
 [animation.workspaces]
 style = "slide"
 enabled = true
-curve = "spring:1,150"
+curve = "spring:1,90"
 
 [animation.overview]
 enabled = true
-curve = "spring:1,150"
-workspace_curve = "spring:1,150"
+curve = "spring:1,90"
+workspace_curve = "spring:1,90"
 
 [animation.scratchpad]
 enabled = true
-curve = "spring:1,150"
+curve = "spring:1,90"
 dim = 0.8
 blur = false
 
@@ -54,7 +52,7 @@ dim = 0.3
 
 [animation.border]
 enabled = true
-curve = "spring:1,150"
+curve = "spring:1,90"
 
 [animation.dim_unfocused]
 enabled = false

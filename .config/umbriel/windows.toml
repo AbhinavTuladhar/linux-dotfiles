@@ -2,63 +2,162 @@
 # Window rules
 # Rules combine in order, with later values overriding earlier ones.
 # https://docs.noctalia.dev/umbriel/window-rules/
+# ==============================================================================
 
-# Blur windows using the non-optimized path so translucent windows include
-# overlapping windows behind them.
+# -----------------------------------------------------------------------------
+# General window rule - applies to all windows
+# -----------------------------------------------------------------------------
+# Base opacity and blur for all windows (equivalent to niri's general rule)
 [[window_rule]]
+opacity = 0.95
 blur = true
 blur_optimized = false
+blur_popups = true
+dim_behind = 0.3  # equivalent to niri's xray effect
 
+# Popup-specific settings (handled via separate rule matching dialogs)
 [[window_rule]]
-match.app_id = "^dev.noctalia.Noctalia$"
+match.is_dialog = true
+opacity = 0.85
+blur = true
+blur_optimized = false
+dim_behind = 0.1
+
+# -----------------------------------------------------------------------------
+# Code editors and communication apps - slightly higher opacity
+# Matches: slack, Zed, VSCode
+# -----------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^(slack.*|dev\\.zed\\.Zed|com\\.microsoft\\.VSCode)$"
+opacity = 0.97
+blur = true
+blur_optimized = false
+blur_popups = true
+dim_behind = 0.3
+
+# -----------------------------------------------------------------------------
+# Web browsers, video players, office apps - fully opaque
+# Matches: webkit, video-player, web, firefox, brave, ONLYOFFICE, edge, chrome, btrfs-assistant, epiphany, Azahar
+# -----------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^(webkit.*|video-player.*|web.*|firefox.*|brave.*|ONLYOFFICE.*|microsoft-edge.*|google-chrome.*|btrfs-assistant.*|org\\.gnome\\.Epiphany|Azahar)$"
+opacity = 1.0
+blur = true
+blur_optimized = false
+blur_popups = true
+dim_behind = 0.0  # fully opaque, no dim behind needed
+
+# -----------------------------------------------------------------------------
+# Noctalia settings window
+# -----------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
 default_floating = true
-default_floating_size_px = { width = 1020, height = 900 }
+default_floating_size_px = { width = 1080, height = 920 }
+opacity = 0.9
+blur = true
+blur_optimized = false
+blur_popups = false
+dim_behind = 0.3
 
+# Noctalia settings popups - fully opaque, no blur
 [[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+match.is_dialog = true
+opacity = 1.0
+blur = false
+blur_optimized = false
+dim_behind = 0.0
+
+# -----------------------------------------------------------------------------
+# Luciole file manager
+# -----------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.luciole$"
+opacity = 0.98
+blur = true
+blur_optimized = false
+blur_popups = true
+dim_behind = 0.0  # xray false in niri
+
+# Luciole popups - fully opaque with blur
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.luciole$"
+match.is_dialog = true
+opacity = 1.0
+blur = true
+blur_optimized = false
+dim_behind = 0.0
+
+# -----------------------------------------------------------------------------
+# Umbriel share picker
+# -----------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
 default_floating = true
 default_floating_size_px = { width = 800, height = 600 }
 
+# -----------------------------------------------------------------------------
+# Picture-in-Picture windows
+# -----------------------------------------------------------------------------
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
 
+# -----------------------------------------------------------------------------
+# Notification toasts
+# -----------------------------------------------------------------------------
 [[window_rule]]
 match.title = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
-# Keep game menus inside their window; a focus or workspace keybind releases the pointer.
+# -----------------------------------------------------------------------------
+# Floating rename dialog (Thunar)
+# -----------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "thunar"
+match.title = "^Rename"
+default_floating = true
+
+# -----------------------------------------------------------------------------
+# Keep game menus inside their window
+# -----------------------------------------------------------------------------
 # [[window_rule]]
 # match.app_id = "^steam_app_.*$"
 # confine_pointer = true
 
-# Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
+# -----------------------------------------------------------------------------
+# Background render for OBS
+# -----------------------------------------------------------------------------
 # [[window_rule]]
 # match.app_id = "^obs$"
 # background_render = true
 
-# Named scratchpads can launch an application when toggled while empty.
+# -----------------------------------------------------------------------------
+# Named scratchpads
+# -----------------------------------------------------------------------------
 # [[scratchpad]]
 # name = "music"
 # spawn_when_empty = "spotify"
-
+#
 # [[window_rule]]
 # match.app_id = "^spotify$"
 # default_scratchpad = "music"
-
-# Give scratchpad windows their own border colors.
+#
 # [[window_rule]]
 # match.is_scratchpad = true
 # border_color_focused = "#E5C07BFF"
 # border_color_unfocused = "#5C4A2AFF"
 
-# Leave an application that draws its own corners and shadow undecorated.
+# -----------------------------------------------------------------------------
+# Leave GNOME Text Editor undecorated (draws own corners/shadow)
+# -----------------------------------------------------------------------------
 # [[window_rule]]
-# match.app_id = "^org[.]gnome[.]TextEditor$"
+# match.app_id = "^org\\.gnome\\.TextEditor$"
 # border_width = 0
 # corner_radius = 0
 # shadow = false
