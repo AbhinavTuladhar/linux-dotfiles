@@ -1,8 +1,8 @@
 
 blur {
      passes 2
-     offset 2
-     noise 0.01
+     offset 4
+     noise 0.10
      saturation 1.0
 }
 
