@@ -11,16 +11,16 @@
 [[window_rule]]
 opacity = 0.95
 blur = true
-blur_optimized = false
+blur_optimized = true
 blur_popups = true
-dim_behind = 0.3  # equivalent to niri's xray effect
+dim_behind = 0.3      # equivalent to niri's xray effect
 
 # Popup-specific settings (handled via separate rule matching dialogs)
 [[window_rule]]
 match.is_dialog = true
 opacity = 0.85
 blur = true
-blur_optimized = false
+blur_optimized = true
 dim_behind = 0.1
 
 # -----------------------------------------------------------------------------
@@ -31,7 +31,7 @@ dim_behind = 0.1
 match.app_id = "^(slack.*|dev\\.zed\\.Zed|com\\.microsoft\\.VSCode)$"
 opacity = 0.97
 blur = true
-blur_optimized = false
+blur_optimized = true
 blur_popups = true
 dim_behind = 0.3
 
@@ -43,9 +43,9 @@ dim_behind = 0.3
 match.app_id = "^(webkit.*|video-player.*|web.*|firefox.*|brave.*|ONLYOFFICE.*|microsoft-edge.*|google-chrome.*|btrfs-assistant.*|org\\.gnome\\.Epiphany|Azahar)$"
 opacity = 1.0
 blur = true
-blur_optimized = false
+blur_optimized = true
 blur_popups = true
-dim_behind = 0.0  # fully opaque, no dim behind needed
+dim_behind = 0.0                                                                                                                                                   # fully opaque, no dim behind needed
 
 # -----------------------------------------------------------------------------
 # Noctalia settings window
@@ -56,7 +56,7 @@ default_floating = true
 default_floating_size_px = { width = 1080, height = 920 }
 opacity = 0.9
 blur = true
-blur_optimized = false
+blur_optimized = true
 blur_popups = false
 dim_behind = 0.3
 
@@ -66,7 +66,7 @@ match.app_id = "^dev\\.noctalia\\.Noctalia$"
 match.is_dialog = true
 opacity = 1.0
 blur = false
-blur_optimized = false
+blur_optimized = true
 dim_behind = 0.0
 
 # -----------------------------------------------------------------------------
@@ -76,9 +76,9 @@ dim_behind = 0.0
 match.app_id = "^dev\\.noctalia\\.luciole$"
 opacity = 0.98
 blur = true
-blur_optimized = false
+blur_optimized = true
 blur_popups = true
-dim_behind = 0.0  # xray false in niri
+dim_behind = 0.0                            # xray false in niri
 
 # Luciole popups - fully opaque with blur
 [[window_rule]]
@@ -86,7 +86,7 @@ match.app_id = "^dev\\.noctalia\\.luciole$"
 match.is_dialog = true
 opacity = 1.0
 blur = true
-blur_optimized = false
+blur_optimized = true
 dim_behind = 0.0
 
 # -----------------------------------------------------------------------------

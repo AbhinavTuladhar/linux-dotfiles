@@ -25,9 +25,10 @@
 # "Mod+Ctrl+E" = "effect-border-toggle"
 # "Mod+Alt+E" = "effect-border-reset"
 
-# [effects]
-# border = "pulse"
-
 [effects]
-cursor = "trail"
-border = 'pulse'
+border = 'accent-pulse'
+# border = "accent-runner"
+cursor = "paper.ink-drip"
+# window = "window.fire-tendrils"
+# window = "portal-lava-overlay"
+# window = "singularity-inner"

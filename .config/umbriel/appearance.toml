@@ -2,6 +2,10 @@
 # Appearance
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
+[appearance]
+border_width = 4
+corner_radius = 8
+
 [appearance.blur]
 enabled = true
 radius = 2

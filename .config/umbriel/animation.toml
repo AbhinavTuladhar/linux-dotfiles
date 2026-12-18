@@ -12,15 +12,15 @@ curve = "spring:1,90"
 
 [animation.windows_in]
 enabled = true
-curve = "spring:1,90"
-style = "zoom"
-scale = 0.5
+curve = "spring:1,50"
+style = "fade"
+effect = 'ghostly-tear-wave'
 
 [animation.windows_out]
 enabled = true
-curve = "spring:1,90"
-style = "zoom"
-scale = 0.8
+curve = "spring:1,150"
+style = "slide"
+effect = 'ghostly-tear-wave'
 
 [animation.windows_move]
 enabled = true
@@ -33,12 +33,19 @@ curve = "spring:1,90"
 [animation.workspaces]
 style = "slide"
 enabled = true
-curve = "spring:1,90"
+curve = "spring:1,80"
+
+# [animation.workspaces]
+# style = "reveal"
+# enabled = true
+# curve = "spring:1,75"
+# effect = 'workspace-iris'
 
 [animation.overview]
 enabled = true
 curve = "spring:1,90"
 workspace_curve = "spring:1,90"
+# effect = "arcane.blueprint-unfold"
 
 [animation.scratchpad]
 enabled = true
@@ -48,15 +55,12 @@ blur = false
 
 [animation.dialogs]
 enabled = true
-dim = 0.3
+dim = 0.9
 
 [animation.border]
 enabled = true
 curve = "spring:1,90"
-
-[animation.dim_unfocused]
-enabled = false
-dim = 0.0
+effect = "arcane.charge-transfer"
 
 [animation.layers]
 enabled = false
