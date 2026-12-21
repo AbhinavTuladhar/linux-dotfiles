@@ -12,15 +12,15 @@ curve = "spring:1,90"
 
 [animation.windows_in]
 enabled = true
-curve = "spring:1,50"
+curve = "spring:1,150"
 style = "fade"
-effect = 'ghostly-tear-wave'
+effect = 'senbonzakura'
 
 [animation.windows_out]
 enabled = true
 curve = "spring:1,150"
-style = "slide"
-effect = 'ghostly-tear-wave'
+style = "fade"
+effect = 'senbonzakura'
 
 [animation.windows_move]
 enabled = true

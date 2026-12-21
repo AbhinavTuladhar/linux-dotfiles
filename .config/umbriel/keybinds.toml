@@ -10,6 +10,8 @@
 "Mod+T" = { action = "spawn kitty", repeat = false }
 "Mod+B" = { action = "spawn brave", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+Alt+S" = { action = "spawn pkill orca || exec orca", repeat = false }
+
 
 "Mod+S" = "spawn noctalia msg panel-toggle launcher"
 "Mod+L" = "spawn noctalia msg session lock"
@@ -45,6 +47,14 @@
 "Mod+Ctrl+Right" = "column-move-right"
 "Mod+Shift+Left" = "output-focus-left"
 "Mod+Shift+Right" = "output-focus-right"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+KP_Home" = "column-focus-first"
+"Mod+KP_End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+"Mod+Ctrl+KP_Home" = "column-move-to-first"
+"Mod+Ctrl+KP_End" = "column-move-to-last"
 
 # Window state and layout
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
@@ -66,8 +76,10 @@
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
-"Mod+WheelUp" = "window-focus-left"
-"Mod+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+WheelUp" = "workspace-previous"
+"Mod+WheelDown" = "workspace-next"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+N" = "workspace-set-layout toggle dwindle scrolling"
 
@@ -90,16 +102,22 @@
 "Mod+Shift+7" = "window-move-to-workspace 7"
 "Mod+Shift+8" = "window-move-to-workspace 8"
 "Mod+Shift+9" = "window-move-to-workspace 9"
-"Mod+Ctrl+Page_Up" = "window-move-to-workspace-previous"
-"Mod+Ctrl+Page_Down" = "window-move-to-workspace-next"
-"Mod+Ctrl+KP_Page_Up" = "window-move-to-workspace-previous"
-"Mod+Ctrl+KP_Page_Down" = "window-move-to-workspace-next"
+"Mod+Shift+Ctrl+Page_Up" = "window-move-to-workspace-previous"
+"Mod+Shift+Ctrl+Page_Down" = "window-move-to-workspace-next"
+"Mod+Shift+Ctrl+KP_Page_Up" = "window-move-to-workspace-previous"
+"Mod+Shift+Ctrl+KP_Page_Down" = "window-move-to-workspace-next"
 "Mod+KP_Page_Up" = "workspace-previous"
 "Mod+KP_Page_Down" = "workspace-next"
 "Mod+Page_Up" = "workspace-previous"
 "Mod+Page_Down" = "workspace-next"
 "Mod+Shift+Ctrl+Left" = "window-move-to-output-left"
 "Mod+Shift+Ctrl+Right" = "window-move-to-output-right"
+
+# Dimensions
+"Mod+Equal" = "window-modify-width-right +0.1"
+"Mod+Minus" = "window-modify-width-right -0.1"
+"Mod+Shift+Equal" = "window-modify-height-down +0.1"
+"Mod+Shift+Minus" = "window-modify-height-down -0.1"
 
 # Scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = true }
