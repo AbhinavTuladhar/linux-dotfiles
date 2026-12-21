@@ -7,8 +7,9 @@
 mode = "1920x1080@144"
 position = [0, 0]
 scale = 1.1
-vrr = "fullscreen"
-hdr = "auto"
+cyclic_workspaces = true
+# vrr = "fullscreen"
+# hdr = "auto"
 
 [output.HDMI-A-1]
 mode = "1920x1080@60"

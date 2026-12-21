@@ -9,7 +9,7 @@
 # Applications and session
 "Mod+T" = { action = "spawn kitty", repeat = false }
 "Mod+B" = { action = "spawn brave", repeat = false }
-"Mod+E" = { action = "spawn thunar", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 
 "Mod+S" = "spawn noctalia msg panel-toggle launcher"
 "Mod+L" = "spawn noctalia msg session lock"

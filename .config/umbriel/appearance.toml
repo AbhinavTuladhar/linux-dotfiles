@@ -12,6 +12,7 @@ radius = 2
 passes = 2
 saturation = 1.5
 noise = 0.01
+optimized = true
 
 # Choose the background color shown if the lock screen takes too long to appear.
 # [colors]

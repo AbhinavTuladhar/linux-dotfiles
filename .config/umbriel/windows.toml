@@ -1,163 +1,116 @@
 # ==============================================================================
-# Window rules
+# Window rules (ported from niri)
 # Rules combine in order, with later values overriding earlier ones.
 # https://docs.noctalia.dev/umbriel/window-rules/
 # ==============================================================================
 
 # -----------------------------------------------------------------------------
-# General window rule - applies to all windows
+# General rule - all windows
+# niri: corner radius 8, opacity 0.95, blur + xray, popups blurred
+# (xray = blur sampled from the wallpaper = blur_optimized in Umbriel)
 # -----------------------------------------------------------------------------
-# Base opacity and blur for all windows (equivalent to niri's general rule)
 [[window_rule]]
+corner_radius = 8
 opacity = 0.95
 blur = true
 blur_optimized = true
 blur_popups = true
-dim_behind = 0.3      # equivalent to niri's xray effect
-
-# Popup-specific settings (handled via separate rule matching dialogs)
-[[window_rule]]
-match.is_dialog = true
-opacity = 0.85
-blur = true
-blur_optimized = true
-dim_behind = 0.1
 
 # -----------------------------------------------------------------------------
-# Code editors and communication apps - slightly higher opacity
-# Matches: slack, Zed, VSCode
+# Slack and code editors - slightly higher opacity
 # -----------------------------------------------------------------------------
 [[window_rule]]
-match.app_id = "^(slack.*|dev\\.zed\\.Zed|com\\.microsoft\\.VSCode)$"
+match.app_id = '^(slack.*|dev\.zed\.Zed|com\.microsoft\.VSCode)$'
 opacity = 0.97
 blur = true
 blur_optimized = true
-blur_popups = true
-dim_behind = 0.3
 
 # -----------------------------------------------------------------------------
-# Web browsers, video players, office apps - fully opaque
-# Matches: webkit, video-player, web, firefox, brave, ONLYOFFICE, edge, chrome, btrfs-assistant, epiphany, Azahar
+# Fully opaque: browsers, video players, office apps, etc.
 # -----------------------------------------------------------------------------
 [[window_rule]]
-match.app_id = "^(webkit.*|video-player.*|web.*|firefox.*|brave.*|ONLYOFFICE.*|microsoft-edge.*|google-chrome.*|btrfs-assistant.*|org\\.gnome\\.Epiphany|Azahar)$"
+match.app_id = '^(webkit.*|video-player.*|web.*|firefox.*|brave.*|ONLYOFFICE.*|microsoft-edge.*|google-chrome.*|btrfs-assistant.*|org\.gnome\.Epiphany|Azahar)$'
 opacity = 1.0
-blur = true
-blur_optimized = true
-blur_popups = true
-dim_behind = 0.0                                                                                                                                                   # fully opaque, no dim behind needed
+
+[[window_rule]]
+match.title = "Wayland Output Mirror for eDP-1"
+opacity = 1.0
 
 # -----------------------------------------------------------------------------
-# Noctalia settings window
+# Floating Noctalia settings window
+# Its popups: no blur (niri: popups blur false)
 # -----------------------------------------------------------------------------
 [[window_rule]]
-match.app_id = "^dev\\.noctalia\\.Noctalia$"
+match.app_id = '^dev\.noctalia\.Noctalia$'
 default_floating = true
 default_floating_size_px = { width = 1080, height = 920 }
 opacity = 0.9
 blur = true
-blur_optimized = true
 blur_popups = false
-dim_behind = 0.3
-
-# Noctalia settings popups - fully opaque, no blur
-[[window_rule]]
-match.app_id = "^dev\\.noctalia\\.Noctalia$"
-match.is_dialog = true
-opacity = 1.0
-blur = false
-blur_optimized = true
-dim_behind = 0.0
 
 # -----------------------------------------------------------------------------
 # Luciole file manager
+# Its popups blur live content (niri: popups xray false), which is how
+# Umbriel always blurs popups.
 # -----------------------------------------------------------------------------
 [[window_rule]]
-match.app_id = "^dev\\.noctalia\\.luciole$"
+match.app_id = '^dev\.noctalia\.luciole$'
 opacity = 0.98
-blur = true
-blur_optimized = true
 blur_popups = true
-dim_behind = 0.0                            # xray false in niri
-
-# Luciole popups - fully opaque with blur
-[[window_rule]]
-match.app_id = "^dev\\.noctalia\\.luciole$"
-match.is_dialog = true
-opacity = 1.0
-blur = true
-blur_optimized = true
-dim_behind = 0.0
 
 # -----------------------------------------------------------------------------
-# Umbriel share picker
+# Floating windows
 # -----------------------------------------------------------------------------
+# Firefox picture-in-picture (host and Flatpak)
 [[window_rule]]
-match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+match.app_id = 'firefox$'
+match.title = '^Picture-in-Picture$'
 default_floating = true
-default_floating_size_px = { width = 800, height = 600 }
 
-# -----------------------------------------------------------------------------
-# Picture-in-Picture windows
-# -----------------------------------------------------------------------------
 [[window_rule]]
-match.title = "^(Picture-in-Picture|Picture in picture)$"
+match.title = "Picture-in-picture"
 default_floating = true
-default_maximize = false
-default_position = { x = 20, y = 20, anchor = "bottom_right" }
 
-# -----------------------------------------------------------------------------
-# Notification toasts
-# -----------------------------------------------------------------------------
-[[window_rule]]
-match.title = "^notificationtoasts_.+_desktop"
-default_position = { x = 0, y = 0, anchor = "bottom_right" }
-default_focused = false
-default_pinned = true
-
-# -----------------------------------------------------------------------------
-# Floating rename dialog (Thunar)
-# -----------------------------------------------------------------------------
+# Thunar rename dialog
 [[window_rule]]
 match.app_id = "thunar"
 match.title = "^Rename"
 default_floating = true
 
 # -----------------------------------------------------------------------------
-# Keep game menus inside their window
+# Hide password managers from screen capture
+# (niri: block-out-from "screen-capture")
 # -----------------------------------------------------------------------------
-# [[window_rule]]
-# match.app_id = "^steam_app_.*$"
-# confine_pointer = true
+[[window_rule]]
+match.app_id = ['^org\.keepassxc\.KeePassXC$', '^org\.gnome\.World\.Secrets$']
+block_capture = true
 
 # -----------------------------------------------------------------------------
-# Background render for OBS
+# Umbriel-specific rules (no niri counterpart, kept from your old file)
 # -----------------------------------------------------------------------------
-# [[window_rule]]
-# match.app_id = "^obs$"
-# background_render = true
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.UmbrielSharePicker$'
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
 
-# -----------------------------------------------------------------------------
-# Named scratchpads
-# -----------------------------------------------------------------------------
-# [[scratchpad]]
-# name = "music"
-# spawn_when_empty = "spotify"
-#
-# [[window_rule]]
-# match.app_id = "^spotify$"
-# default_scratchpad = "music"
-#
-# [[window_rule]]
-# match.is_scratchpad = true
-# border_color_focused = "#E5C07BFF"
-# border_color_unfocused = "#5C4A2AFF"
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
 
-# -----------------------------------------------------------------------------
-# Leave GNOME Text Editor undecorated (draws own corners/shadow)
-# -----------------------------------------------------------------------------
-# [[window_rule]]
-# match.app_id = "^org\\.gnome\\.TextEditor$"
-# border_width = 0
-# corner_radius = 0
-# shadow = false
+# ==============================================================================
+# Layer rules (niri: layer-rule)
+# ==============================================================================
+
+# Noctalia bar and panels: blur + xray
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|panel)$'
+blur = true
+blur_optimized = true
+
+# Noctalia window switcher: blur + xray
+[[layer_rule]]
+match.namespace = "noctalia-window-switcher"
+blur = true
+blur_optimized = true

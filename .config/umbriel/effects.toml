@@ -26,7 +26,8 @@
 # "Mod+Alt+E" = "effect-border-reset"
 
 [effects]
-border = 'accent-pulse'
+# border = 'pulse'
+# border = 'beach-surf'
 # border = "accent-runner"
 cursor = "paper.ink-drip"
 # window = "window.fire-tendrils"

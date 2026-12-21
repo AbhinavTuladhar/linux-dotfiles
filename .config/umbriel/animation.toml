@@ -24,16 +24,16 @@ effect = 'ghostly-tear-wave'
 
 [animation.windows_move]
 enabled = true
-curve = "spring:1,90"
+curve = "spring:1,120"
 
 [animation.windows_resize]
 enabled = true
 curve = "spring:1,90"
 
 [animation.workspaces]
-style = "slide"
 enabled = true
-curve = "spring:1,80"
+style = "slide"
+curve = "spring:1,120"
 
 # [animation.workspaces]
 # style = "reveal"
