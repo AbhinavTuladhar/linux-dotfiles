@@ -81,6 +81,7 @@
 "Mod+WheelUp" = "workspace-previous"
 "Mod+WheelDown" = "workspace-next"
 "Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+N" = "workspace-set-layout toggle dwindle scrolling"
 
 # Workspaces
@@ -129,3 +130,18 @@
 "Mod+K" = "spawn wl-kbptr -o modes=floating,click -o mode_floating.source=detect"
 "Mod+Alt+K" = "spawn wl-kbptr"
 "Mod+Shift+K" = "spawn wl-kbptr --drag"
+"Print" = "spawn noctalia msg screenshot-region"
+
+# Submap for moving floating windows
+"Mod+Ctrl+M" = { action = "submap fmove", repeat = false }
+
+"submap[fmove],Left" = "window-move-by -40 0"
+"submap[fmove],Right" = "window-move-by 40 0"
+"submap[fmove],Up" = "window-move-by 0 -40"
+"submap[fmove],Down" = "window-move-by 0 40"
+"submap[fmove],Shift+Left" = "window-move-by -10 0"
+"submap[fmove],Shift+Right" = "window-move-by 10 0"
+"submap[fmove],Shift+Up" = "window-move-by 0 -10"
+"submap[fmove],Shift+Down" = "window-move-by 0 10"
+"submap[fmove],C" = "window-center"
+"submap[fmove],Escape" = "submap reset"

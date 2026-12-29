@@ -29,7 +29,12 @@
 # border = 'pulse'
 # border = 'beach-surf'
 # border = "accent-runner"
-cursor = "paper.ink-drip"
+# cursor = "paper.ink-drip"
 # window = "window.fire-tendrils"
 # window = "portal-lava-overlay"
 # window = "singularity-inner"
+
+# border = "christmas.santa-corners"
+# screen = "christmas.christmas-snow"
+# cursor = "christmas.santa-cursor"
+# cursor = "christmas.snowflake-trail"

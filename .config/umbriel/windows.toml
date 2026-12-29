@@ -21,7 +21,7 @@ default_scrolling_extent = 0.75
 # Slack and code editors - slightly higher opacity
 # -----------------------------------------------------------------------------
 [[window_rule]]
-match.app_id = '^(slack.*|dev\.zed\.Zed|com\.microsoft\.VSCode)$'
+match.app_id = '^(slack.*|dev\.zed\.Zed|com\.microsoft\.VSCode|com\.rokartur\.rscode)$'
 opacity = 0.97
 blur = true
 blur_optimized = true
@@ -45,8 +45,6 @@ opacity = 1.0
 match.app_id = '^dev\.noctalia\.Noctalia$'
 default_floating = true
 default_floating_size_px = { width = 1080, height = 920 }
-opacity = 0.9
-blur = true
 blur_popups = false
 
 # -----------------------------------------------------------------------------
@@ -77,6 +75,13 @@ default_floating = true
 match.app_id = "thunar"
 match.title = "^Rename"
 default_floating = true
+
+# Brave browser devtools
+[[window_rule]]
+match.app_id = "^brave.*"
+match.title = "^DevTools"
+default_floating = true
+default_floating_size_px = { width = 1100, height = 800 }
 
 # -----------------------------------------------------------------------------
 # Hide password managers from screen capture
