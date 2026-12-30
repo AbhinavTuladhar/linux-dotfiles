@@ -48,16 +48,18 @@ hl.window_rule({
 
 -- Always make IDEs translucent
 hl.window_rule({
-    match = { class = "^(code|antigravity.*)$" },
+    match = {
+        class = "^(slack.*|dev\\.zed\\.Zed|com\\.microsoft\\.VSCode|com\\.rokartur\\.rscode)$"
+    },
     no_blur = false,
     opacity = "0.95 override 0.95 override 0.95 override"
 })
 
-hl.window_rule({
-    match = { class = "^(slack.*)$" },
-    no_blur = false,
-    opacity = "0.96 override 0.96 override 0.96 override"
-})
+-- hl.window_rule({
+--     match = { class = "^(slack.*)$" },
+--     no_blur = false,
+--     opacity = "0.96 override 0.96 override 0.96 override"
+-- })
 
 -- Add blur to hyprpanel
 hl.layer_rule({ match = { namespace = 'bar-0' }, blur = true })

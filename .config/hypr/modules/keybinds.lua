@@ -145,3 +145,5 @@ hl.bind(mainMod .. " + C", hl.dsp.global("caelestia:clipboard"))
 
 hl.bind(mainMod .. " + K", hl.dsp.exec_cmd('wl-kbptr -o modes=floating,click -o mode_floating.source=detect'));
 hl.bind(mainMod .. " + ALT + K", hl.dsp.exec_cmd('wl-kbptr'));
+
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.local/bin/qs-wallpaperpicker toggle"));

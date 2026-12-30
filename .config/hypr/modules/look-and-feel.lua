@@ -8,7 +8,7 @@ hl.config({
         gaps_in  = 3,
         gaps_out = 6,
 
-        border_size = 2,
+        border_size = 6,
 
         col = {
             active_border   = { colors = {"rgba(8aadf4ee)", "rgba(7dc4e4ee)"}, angle = 90 },
@@ -29,8 +29,8 @@ hl.config({
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 0.9,
-        inactive_opacity = 0.9,
+        active_opacity   = 0.95,
+        inactive_opacity = 0.95,
 
         shadow = {
             enabled      = false,
@@ -41,8 +41,8 @@ hl.config({
 
         blur = {
             enabled   = true,
-            size      = 4,
-            passes    = 2,
+            size      = 12,
+            passes    = 1,
             vibrancy  = 0.196,
         },
     },
@@ -75,14 +75,14 @@ hl.curve("softAcDecel",     { type = "bezier", points = { { 0.26, 0.26 }, { 0.15
 hl.curve("md2",             { type = "bezier", points = { { 0.4,  0 },    { 0.2,  1 } }    })
 
 -- Default springs
-hl.curve("easy",           { type = "spring", mass = 1, stiffness = 180, dampening = 26.833 })
+hl.curve("easy",           { type = "spring", mass = 1, stiffness = 140, dampening = 26.833 })
 hl.curve('spring',         { type = "spring", mass = 1, stiffness = 180, dampening = 10 }) 
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   spring = "easy" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 2.1,  spring = "easy",          })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, spring = "easy",        })
+hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 2.1,  spring = "easy", style='popin'          })
+hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 2.1, spring = "easy", style='popin'        })
 hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
