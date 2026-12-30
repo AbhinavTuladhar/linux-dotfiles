@@ -14,6 +14,7 @@
 
 
 "Mod+S" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Ctrl+S" = "spawn qs -c dhr-launcher ipc call launcherWindow toggle"
 "Mod+L" = "spawn noctalia msg session lock"
 "Mod+Alt+L" = "spawn noctalia msg panel-toggle session"
 "Mod+X" = "spawn noctalia msg settings-toggle"
@@ -59,7 +60,7 @@
 # Window state and layout
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+# "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+F" = { action = "window-toggle-maximize", repeat = true }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
@@ -73,7 +74,7 @@
 "Mod+BracketRight" = "window-consume-or-expel-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+# "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+Shift+WheelUp" = "window-focus-left"
@@ -145,3 +146,7 @@
 "submap[fmove],Shift+Down" = "window-move-by 0 10"
 "submap[fmove],C" = "window-center"
 "submap[fmove],Escape" = "submap reset"
+
+# "Mod+P" = "spawn qs-wallpaperpicker toggle"
+"Mod+P" = "spawn ~/.local/bin/qs-wallpaperpicker toggle"
+
